@@ -56,6 +56,26 @@ func main() {
 
 Closing the session disconnects from Intiface, which stops every toy. The session's `Ended` channel closes when the connection is lost, and `Close` then returns the reason.
 
+## Compared with hirusha-adi/buttplug-go
+
+This lib was created as inspiration from another implantation, after reading the code, some things didn't sit too well with me, mostly the very visible AI code and some unsafe practices and issues. 
+
+So I wrote my own, here is a quick comparison:
+
+[hirusha-adi/buttplug-go](https://github.com/hirusha-adi/buttplug-go) is another Go library for version 4 of the protocol. This compares it with its 1.0.0 release.
+
+|                                        | This library                          | hirusha-adi/buttplug-go          |
+|----------------------------------------|---------------------------------------|----------------------------------|
+| Live sensor readings                   | Yes                                   | No                               |
+| Sensors you can read                   | Battery, signal, pressure and buttons | Battery only                     |
+| Finding a toy                          | Waits for it by name                  | Scan, wait, then search the list |
+| Commands from several goroutines       | Safe                                  | Can crash the program            |
+| Losing the connection mid-command      | Returns an error straight away        | Can wait up to 30 seconds        |
+| A new toy in a disconnected toy's slot | Never gets the old toy's commands     | Can get the old toy's commands   |
+| Tests                                  | Run against a mock Intiface           | Never connect to anything        |
+
+Both support every kind of movement. The other library also works with older versions of Go, from 1.22.
+
 ## Examples
 
 The [examples](examples) folder has a small program for each part of the library.
