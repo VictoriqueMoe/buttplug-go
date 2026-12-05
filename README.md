@@ -1,6 +1,6 @@
 # buttplug-go
 
-A Go library for controlling sex toys through [Intiface Central](https://intiface.com/central/). It covers the whole of version 4 of the [Buttplug protocol](https://buttplug.io/docs/spec/), including finding toys, every kind of movement, sensors and stopping.
+A handwritten Go library for controlling sex toys through [Intiface Central](https://intiface.com/central/). It covers the whole of version 4 of the [Buttplug protocol](https://buttplug.io/docs/spec/), including finding toys, every kind of movement, sensors and stopping.
 
 ## Requirements
 
